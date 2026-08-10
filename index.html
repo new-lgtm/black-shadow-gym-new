@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, 
+        minimum-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <title>The Black Shadow - Gym App</title>
+  
+  <!-- PWA REQUIRED -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#e63946">
+  
+  <!-- iOS Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BlackShadow">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144.png">
+  
+  <!-- Windows/Microsoft -->
+  <meta name="msapplication-TileImage" content="icons/icon-144.png">
+  <meta name="msapplication-TileColor" content="#e63946">
+  <meta name="msapplication-tap-highlight" content="no">
+  
+  <!-- SEO & Description -->
+  <meta name="description" content="The Black Shadow Gym App. 
+        Self-guided workouts, rep tracker, daily challenges. 
+        No trainer needed.">
+  <meta name="keywords" content="gym, workout, fitness, 
+        rep tracker, no trainer">
+  <meta name="author" content="The Black Shadow Gym">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="The Black Shadow Gym App">
+  <meta property="og:description" content="No Trainer. No Excuses. Just You.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon-512.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
+  <link rel="shortcut icon" href="icons/icon-192.png">
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" 
+        rel="stylesheet">
+  <link rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="logo-shadow-effect">
+                <i class="fas fa-dumbbell splash-icon"></i>
+            </div>
+            <h1 class="splash-title">THE BLACK SHADOW</h1>
+            <p class="splash-tagline">NO TRAINER. NO EXCUSES. JUST YOU.</p>
+            <div class="loading-bar">
+                <div class="loading-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fas fa-dumbbell header-logo"></i>
+                <div>
+                    <h1>THE BLACK SHADOW</h1>
+                    <p class="header-sub" id="greeting">Welcome, Warrior</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="streak-badge" id="streakBadge">
+                    <i class="fas fa-fire"></i>
+                    <span id="streakCount">0</span>
+                </div>
+                <div class="xp-badge">
+                    <i class="fas fa-star"></i>
+                    <span id="totalXP">0 XP</span>
+                </div>
+                <button class="icon-btn" onclick="toggleProfile()">
+                    <i class="fas fa-user-ninja"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Profile Modal -->
+        <div id="profileModal" class="modal hidden">
+            <div class="modal-content profile-modal">
+                <button class="close-modal" onclick="toggleProfile()"><i class="fas fa-times"></i></button>
+                <div class="profile-header-section">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-ninja"></i>
+                        <div class="level-badge" id="levelBadge">LVL 1</div>
+                    </div>
+                    <h2 id="profileName">Shadow Warrior</h2>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill" id="xpBarFill"></div>
+                        <span class="xp-text" id="xpText">0 / 100 XP</span>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="stat-number" id="totalWorkouts">0</span>
+                        <span class="stat-label">Workouts</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire-alt"></i>
+                        <span class="stat-number" id="totalCalories">0</span>
+                        <span class="stat-label">Calories</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <span class="stat-number" id="totalAchievements">0</span>
+                        <span class="stat-label">Badges</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <span class="stat-number" id="totalMinutes">0</span>
+                        <span class="stat-label">Minutes</span>
+                    </div>
+                </div>
+                <div class="profile-form">
+                    <h3><i class="fas fa-edit"></i> Edit Profile</h3>
+                    <input type="text" id="userName" placeholder="Your Name" class="input-field">
+                    <input type="number" id="userWeight" placeholder="Weight (kg)" class="input-field">
+                    <input type="number" id="userHeight" placeholder="Height (cm)" class="input-field">
+                    <select id="userGoal" class="input-field">
+                        <option value="">Select Goal</option>
+                        <option value="lose">Lose Weight</option>
+                        <option value="gain">Build Muscle</option>
+                        <option value="maintain">Stay Fit</option>
+                        <option value="strength">Gain Strength</option>
+                    </select>
+                    <button class="btn-primary" onclick="saveProfile()">
+                        <i class="fas fa-save"></i> Save Profile
+                    </button>
+                </div>
+                <button class="btn-danger" onclick="resetAllData()">
+                    <i class="fas fa-trash"></i> Reset All Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="page-dashboard" class="page active">
+                <div class="dashboard-grid">
+                    <!-- Today's Summary Card -->
+                    <div class="card today-summary">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sun"></i> Today's Summary</h3>
+                            <span class="date-display" id="todayDate"></span>
+                        </div>
+                        <div class="summary-stats">
+                            <div class="summary-item">
+                                <div class="summary-circle" id="workoutProgress">
+                                    <svg viewBox="0 0 36 36">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="circle-fill" id="workoutCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </svg>
+                                    <div class="circle-text">
+                                        <span id="todayWorkoutCount">0</span>
+                                        <small>Workouts</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-circle">
+                                    <svg viewBox="0 0 36 36">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="circle-fill task-circle" id="taskCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </svg>
+                                    <div class="circle-text">
+                                        <span id="todayTaskCount">0</span>
+                                        <small>Tasks</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-circle">
+                                    <svg viewBox="0 0 36 36">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="circle-fill game-circle" id="gameCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </svg>
+                                    <div class="circle-text">
+                                        <span id="todayGameScore">0</span>
+                                        <small>Games</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Motivation -->
+                    <div class="card motivation-card">
+                        <div class="motivation-icon"><i class="fas fa-bolt"></i></div>
+                        <p class="motivation-text" id="motivationQuote"></p>
+                        <button class="btn-ghost" onclick="newMotivation()">
+                            <i class="fas fa-sync-alt"></i> New Quote
+                        </button>
+                    </div>
+
+                    <!-- Quick Workout Start -->
+                    <div class="card quick-start-card">
+                        <h3><i class="fas fa-play-circle"></i> Quick Start</h3>
+                        <div class="quick-buttons">
+                            <button class="quick-btn chest" onclick="startQuickWorkout('chest')">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>Chest</span>
+                            </button>
+                            <button class="quick-btn back" onclick="startQuickWorkout('back')">
+                                <i class="fas fa-arrows-alt-v"></i>
+                                <span>Back</span>
+                            </button>
+                            <button class="quick-btn legs" onclick="startQuickWorkout('legs')">
+                                <i class="fas fa-walking"></i>
+                                <span>Legs</span>
+                            </button>
+                            <button class="quick-btn arms" onclick="startQuickWorkout('arms')">
+                                <i class="fas fa-hand-rock"></i>
+                                <span>Arms</span>
+                            </button>
+                            <button class="quick-btn shoulders" onclick="startQuickWorkout('shoulders')">
+                                <i class="fas fa-child"></i>
+                                <span>Shoulders</span>
+                            </button>
+                            <button class="quick-btn core" onclick="startQuickWorkout('core')">
+                                <i class="fas fa-bullseye"></i>
+                                <span>Core</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Calendar -->
+                    <div class="card weekly-card">
+                        <h3><i class="fas fa-calendar-week"></i> This Week</h3>
+                        <div class="weekly-calendar" id="weeklyCalendar"></div>
+                    </div>
+
+                    <!-- Achievements Preview -->
+                    <div class="card achievements-preview">
+                        <h3><i class="fas fa-medal"></i> Recent Badges</h3>
+                        <div class="badge-row" id="recentBadges">
+                            <div class="badge locked"><i class="fas fa-lock"></i><span>First Workout</span></div>
+                            <div class="badge locked"><i class="fas fa-lock"></i><span>3-Day Streak</span></div>
+                            <div class="badge locked"><i class="fas fa-lock"></i><span>Rep Master</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workouts Page -->
+            <section id="page-workouts" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-dumbbell"></i> Workout Programs</h2>
+                    <p>Self-guided workout plans — no trainer needed</p>
+                </div>
+
+                <!-- Workout Day Selector -->
+                <div class="day-selector">
+                    <button class="day-btn active" onclick="selectWorkoutDay('push', this)">
+                        <i class="fas fa-compress-arrows-alt"></i> Push Day
+                    </button>
+                    <button class="day-btn" onclick="selectWorkoutDay('pull', this)">
+                        <i class="fas fa-expand-arrows-alt"></i> Pull Day
+                    </button>
+                    <button class="day-btn" onclick="selectWorkoutDay('legs', this)">
+                        <i class="fas fa-walking"></i> Leg Day
+                    </button>
+                    <button class="day-btn" onclick="selectWorkoutDay('upper', this)">
+                        <i class="fas fa-child"></i> Upper Body
+                    </button>
+                    <button class="day-btn" onclick="selectWorkoutDay('full', this)">
+                        <i class="fas fa-user"></i> Full Body
+                    </button>
+                    <button class="day-btn" onclick="selectWorkoutDay('cardio', this)">
+                        <i class="fas fa-heartbeat"></i> Cardio
+                    </button>
+                </div>
+
+                <!-- Workout List -->
+                <div class="workout-list" id="workoutList"></div>
+
+                <!-- Active Workout Modal -->
+                <div id="workoutModal" class="modal hidden">
+                    <div class="modal-content workout-modal">
+                        <div class="workout-modal-header">
+                            <button class="close-modal" onclick="closeWorkoutModal()"><i class="fas fa-times"></i></button>
+                            <h2 id="activeWorkoutName">Workout</h2>
+                            <div class="workout-timer">
+                                <i class="fas fa-stopwatch"></i>
+                                <span id="workoutTimer">00:00</span>
+                            </div>
+                        </div>
+                        <div class="exercise-list" id="activeExerciseList"></div>
+                        <div class="workout-actions">
+                            <button class="btn-primary btn-large" onclick="completeWorkout()">
+                                <i class="fas fa-check-circle"></i> Complete Workout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Workout Builder -->
+                <div class="card custom-workout-card">
+                    <h3><i class="fas fa-plus-circle"></i> Build Custom Workout</h3>
+                    <div class="custom-builder">
+                        <input type="text" id="customWorkoutName" placeholder="Workout Name" class="input-field">
+                        <div class="custom-exercises" id="customExercises"></div>
+                        <div class="add-exercise-row">
+                            <input type="text" id="customExName" placeholder="Exercise Name" class="input-field">
+                            <input type="number" id="customExSets" placeholder="Sets" class="input-field small">
+                            <input type="number" id="customExReps" placeholder="Reps" class="input-field small">
+                            <button class="btn-icon" onclick="addCustomExercise()"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <button class="btn-primary" onclick="saveCustomWorkout()">
+                            <i class="fas fa-save"></i> Save Workout
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rep Tracker Page -->
+            <section id="page-reps" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-chart-line"></i> Rep & Set Tracker</h2>
+                    <p>Track every rep, beat your personal best</p>
+                </div>
+
+                <!-- Quick Rep Logger -->
+                <div class="card rep-logger-card">
+                    <h3><i class="fas fa-plus-square"></i> Log Reps</h3>
+                    <div class="rep-form">
+                        <select id="repExercise" class="input-field" onchange="checkCustomExercise()">
+                            <option value="">Select Exercise</option>
+                            <optgroup label="Chest">
+                                <option value="Bench Press">Bench Press</option>
+                                <option value="Incline Press">Incline Press</option>
+                                <option value="Dumbbell Flyes">Dumbbell Flyes</option>
+                                <option value="Push Ups">Push Ups</option>
+                                <option value="Cable Crossover">Cable Crossover</option>
+                            </optgroup>
+                            <optgroup label="Back">
+                                <option value="Deadlift">Deadlift</option>
+                                <option value="Pull Ups">Pull Ups</option>
+                                <option value="Barbell Row">Barbell Row</option>
+                                <option value="Lat Pulldown">Lat Pulldown</option>
+                                <option value="Seated Row">Seated Row</option>
+                            </optgroup>
+                            <optgroup label="Legs">
+                                <option value="Squat">Squat</option>
+                                <option value="Leg Press">Leg Press</option>
+                                <option value="Lunges">Lunges</option>
+                                <option value="Leg Curl">Leg Curl</option>
+                                <option value="Calf Raise">Calf Raise</option>
+                            </optgroup>
+                            <optgroup label="Arms">
+                                <option value="Bicep Curl">Bicep Curl</option>
+                                <option value="Tricep Pushdown">Tricep Pushdown</option>
+                                <option value="Hammer Curl">Hammer Curl</option>
+                                <option value="Skull Crusher">Skull Crusher</option>
+                            </optgroup>
+                            <optgroup label="Shoulders">
+                                <option value="Overhead Press">Overhead Press</option>
+                                <option value="Lateral Raise">Lateral Raise</option>
+                                <option value="Front Raise">Front Raise</option>
+                                <option value="Face Pull">Face Pull</option>
+                            </optgroup>
+                            <optgroup label="Core">
+                                <option value="Plank">Plank (seconds)</option>
+                                <option value="Crunches">Crunches</option>
+                                <option value="Leg Raise">Leg Raise</option>
+                                <option value="Russian Twist">Russian Twist</option>
+                            </optgroup>
+                            <option value="custom">✏️ Custom Exercise</option>
+                        </select>
+                        <input type="text" id="customRepExercise" placeholder="Custom Exercise Name" class="input-field hidden">
+                        <div class="rep-inputs">
+                            <div class="rep-input-group">
+                                <label>Weight (kg)</label>
+                                <div class="number-control">
+                                    <button onclick="adjustValue('repWeight', -2.5)">−</button>
+                                    <input type="number" id="repWeight" value="0" step="2.5">
+                                    <button onclick="adjustValue('repWeight', 2.5)">+</button>
+                                </div>
+                            </div>
+                            <div class="rep-input-group">
+                                <label>Reps</label>
+                                <div class="number-control">
+                                    <button onclick="adjustValue('repCount', -1)">−</button>
+                                    <input type="number" id="repCount" value="10">
+                                    <button onclick="adjustValue('repCount', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="rep-input-group">
+                                <label>Sets</label>
+                                <div class="number-control">
+                                    <button onclick="adjustValue('repSets', -1)">−</button>
+                                    <input type="number" id="repSets" value="3">
+                                    <button onclick="adjustValue('repSets', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="logReps()">
+                            <i class="fas fa-plus"></i> Log Set
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Today's Log -->
+                <div class="card">
+                    <h3><i class="fas fa-list"></i> Today's Log</h3>
+                    <div class="rep-log" id="todayRepLog">
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>No reps logged today. Start lifting!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Records -->
+                <div class="card">
+                    <h3><i class="fas fa-trophy"></i> Personal Records</h3>
+                    <div class="pr-list" id="prList">
+                        <div class="empty-state">
+                            <i class="fas fa-medal"></i>
+                            <p>Log some reps to see your PRs!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> Weekly Volume</h3>
+                    <div class="chart-container" id="volumeChart"></div>
+                </div>
+            </section>
+
+            <!-- Daily Tasks Page -->
+            <section id="page-tasks" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-tasks"></i> Daily Tasks & Challenges</h2>
+                    <p>Complete tasks to earn XP and level up</p>
+                </div>
+
+                <!-- Daily Challenges -->
+                <div class="card challenges-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> Today's Challenges</h3>
+                        <button class="btn-ghost" id="refreshChallenges" onclick="generateDailyChallenges()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="challenge-list" id="challengeList"></div>
+                </div>
+
+                <!-- Custom Tasks -->
+                <div class="card">
+                    <h3><i class="fas fa-plus-circle"></i> My Tasks</h3>
+                    <div class="task-input-row">
+                        <input type="text" id="newTaskInput" placeholder="Add a new task..." class="input-field" onkeypress="if(event.key==='Enter')addTask()">
+                        <select id="taskPriority" class="input-field small-select">
+                            <option value="normal">Normal</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <button class="btn-icon" onclick="addTask()"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="task-list" id="taskList">
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-check"></i>
+                            <p>No tasks yet. Add your first task!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Habit Tracker -->
+                <div class="card">
+                    <h3><i class="fas fa-redo"></i> Daily Habits</h3>
+                    <div class="habit-list" id="habitList"></div>
+                </div>
+
+                <!-- Water Tracker -->
+                <div class="card water-card">
+                    <h3><i class="fas fa-tint"></i> Water Intake</h3>
+                    <div class="water-tracker">
+                        <div class="water-visual">
+                            <div class="water-bottle">
+                                <div class="water-fill" id="waterFill"></div>
+                            </div>
+                            <span class="water-count" id="waterCount">0 / 8 glasses</span>
+                        </div>
+                        <div class="water-buttons">
+                            <button class="btn-water" onclick="addWater()"><i class="fas fa-plus"></i> Add Glass</button>
+                            <button class="btn-water remove" onclick="removeWater()"><i class="fas fa-minus"></i> Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Page -->
+            <section id="page-games" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-gamepad"></i> Daily Games & Mini-Challenges</h2>
+                    <p>Fun fitness games to keep you motivated</p>
+                </div>
+
+                <!-- Rep Challenge Game -->
+                <div class="card game-card">
+                    <div class="game-icon"><i class="fas fa-stopwatch"></i></div>
+                    <h3>60-Second Rep Blitz</h3>
+                    <p>How many reps can you do in 60 seconds?</p>
+                    <div class="game-area" id="repBlitzArea">
+                        <select id="blitzExercise" class="input-field">
+                            <option value="Push Ups">Push Ups</option>
+                            <option value="Squats">Squats</option>
+                            <option value="Burpees">Burpees</option>
+                            <option value="Jumping Jacks">Jumping Jacks</option>
+                            <option value="Mountain Climbers">Mountain Climbers</option>
+                            <option value="Crunches">Crunches</option>
+                        </select>
+                        <div class="blitz-display hidden" id="blitzDisplay">
+                            <div class="blitz-timer" id="blitzTimer">60</div>
+                            <div class="blitz-count" id="blitzCount">0</div>
+                            <button class="btn-large btn-rep" id="blitzRepBtn" onclick="countBlitzRep()">
+                                <i class="fas fa-hand-pointer"></i> TAP FOR REP
+                            </button>
+                        </div>
+                        <button class="btn-primary" id="startBlitz" onclick="startRepBlitz()">
+                            <i class="fas fa-play"></i> Start Challenge
+                        </button>
+                        <div class="blitz-records" id="blitzRecords"></div>
+                    </div>
+                </div>
+
+                <!-- Workout Roulette -->
+                <div class="card game-card">
+                    <div class="game-icon"><i class="fas fa-random"></i></div>
+                    <h3>Workout Roulette</h3>
+                    <p>Spin the wheel for a random exercise challenge!</p>
+                    <div class="roulette-area">
+                        <div class="roulette-wheel" id="rouletteWheel">
+                            <div class="wheel-inner" id="wheelInner">
+                                <i class="fas fa-question"></i>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="spinRoulette()">
+                            <i class="fas fa-sync-alt"></i> Spin!
+                        </button>
+                        <div class="roulette-result hidden" id="rouletteResult"></div>
+                        <button class="btn-success hidden" id="rouletteComplete" onclick="completeRoulette()">
+                            <i class="fas fa-check"></i> Done! (+15 XP)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Daily Dice -->
+                <div class="card game-card">
+                    <div class="game-icon"><i class="fas fa-dice"></i></div>
+                    <h3>Fitness Dice</h3>
+                    <p>Roll the dice — multiply the number × 5 for your reps!</p>
+                    <div class="dice-area">
+                        <div class="dice" id="dice">
+                            <span id="diceValue">?</span>
+                        </div>
+                        <select id="diceExercise" class="input-field">
+                            <option value="Push Ups">Push Ups</option>
+                            <option value="Squats">Squats</option>
+                            <option value="Sit Ups">Sit Ups</option>
+                            <option value="Lunges (each leg)">Lunges</option>
+                            <option value="Burpees">Burpees</option>
+                        </select>
+                        <button class="btn-primary" onclick="rollDice()">
+                            <i class="fas fa-dice"></i> Roll Dice
+                        </button>
+                        <div class="dice-result hidden" id="diceResult"></div>
+                        <button class="btn-success hidden" id="diceComplete" onclick="completeDice()">
+                            <i class="fas fa-check"></i> Completed! (+10 XP)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plank Challenge -->
+                <div class="card game-card">
+                    <div class="game-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <h3>Plank Holdout</h3>
+                    <p>Hold a plank as long as you can!</p>
+                    <div class="plank-area">
+                        <div class="plank-timer" id="plankTimerDisplay">0:00</div>
+                        <div class="plank-best">Best: <span id="plankBest">0:00</span></div>
+                        <button class="btn-primary" id="plankBtn" onclick="togglePlank()">
+                            <i class="fas fa-play"></i> Start Plank
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AMRAP Timer -->
+                <div class="card game-card">
+                    <div class="game-icon"><i class="fas fa-redo-alt"></i></div>
+                    <h3>AMRAP Circuit</h3>
+                    <p>As Many Rounds As Possible in the set time!</p>
+                    <div class="amrap-area">
+                        <div class="amrap-circuit" id="amrapCircuit"></div>
+                        <div class="amrap-controls">
+                            <select id="amrapTime" class="input-field">
+                                <option value="300">5 Minutes</option>
+                                <option value="600">10 Minutes</option>
+                                <option value="900">15 Minutes</option>
+                                <option value="1200">20 Minutes</option>
+                            </select>
+                            <button class="btn-primary" id="amrapBtn" onclick="startAMRAP()">
+                                <i class="fas fa-play"></i> Start AMRAP
+                            </button>
+                        </div>
+                        <div class="amrap-active hidden" id="amrapActive">
+                            <div class="amrap-timer" id="amrapTimer">5:00</div>
+                            <div class="amrap-rounds">Rounds: <span id="amrapRounds">0</span></div>
+                            <button class="btn-large btn-rep" onclick="addAMRAPRound()">
+                                <i class="fas fa-check"></i> Round Complete
+                            </button>
+                            <button class="btn-danger" onclick="stopAMRAP()">
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Page -->
+            <section id="page-history" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-history"></i> Workout History</h2>
+                    <p>Your fitness journey timeline</p>
+                </div>
+
+                <div class="history-filters">
+                    <button class="filter-btn active" onclick="filterHistory('all', this)">All</button>
+                    <button class="filter-btn" onclick="filterHistory('workout', this)">Workouts</button>
+                    <button class="filter-btn" onclick="filterHistory('game', this)">Games</button>
+                    <button class="filter-btn" onclick="filterHistory('achievement', this)">Achievements</button>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <i class="fas fa-clock"></i>
+                        <p>No history yet. Start your first workout!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rest Timer Floating Widget -->
+        <div class="rest-timer-widget hidden" id="restTimerWidget">
+            <div class="rest-timer-content">
+                <span class="rest-label">REST</span>
+                <span class="rest-time" id="restTimerDisplay">1:30</span>
+                <div class="rest-controls">
+                    <button onclick="adjustRestTimer(-15)">-15s</button>
+                    <button onclick="toggleRestTimer()" id="restTimerBtn"><i class="fas fa-play"></i></button>
+                    <button onclick="adjustRestTimer(15)">+15s</button>
+                </div>
+            </div>
+            <button class="rest-close" onclick="closeRestTimer()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" onclick="switchPage('dashboard', this)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('workouts', this)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Workouts</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('reps', this)">
+                <i class="fas fa-chart-line"></i>
+                <span>Reps</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('tasks', this)">
+                <i class="fas fa-tasks"></i>
+                <span>Tasks</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('games', this)">
+                <i class="fas fa-gamepad"></i>
+                <span>Games</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('history', this)">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </button>
+        </nav>
+
+        <!-- Toast Notification -->
+        <div class="toast hidden" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastText">Success!</span>
+        </div>
+
+        <!-- Achievement Popup -->
+        <div class="achievement-popup hidden" id="achievementPopup">
+            <div class="achievement-content">
+                <div class="achievement-glow"></div>
+                <i class="fas fa-trophy achievement-icon"></i>
+                <h3>Achievement Unlocked!</h3>
+                <p id="achievementName"></p>
+                <span class="achievement-xp" id="achievementXP">+50 XP</span>
+                <button class="btn-primary" onclick="closeAchievement()">Awesome!</button>
+            </div>
+        </div>
+    </div>
+
+      <!-- Main Script -->
+  <script src="script.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('/sw.js', { scope: '/' })
+          .then((registration) => {
+            console.log('✅ SW registered:', registration.scope);
+          })
+          .catch((error) => {
+            console.log('❌ SW failed:', error);
+          });
+      });
+    }
+
+    // Handle Install Prompt (Add to Home Screen)
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstallButton();
+    });
+
+    function showInstallButton() {
+      const btn = document.createElement('button');
+      btn.id = 'installBtn';
+      btn.innerHTML = '📲 Install App';
+      btn.style.cssText = `
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #e63946, #ff6b35);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        z-index: 9999;
+        box-shadow: 0 4px 20px rgba(230,57,70,0.4);
+        font-family: Rajdhani, sans-serif;
+        letter-spacing: 1px;
+      `;
+      btn.onclick = installApp;
+      document.body.appendChild(btn);
+
+      // Auto hide after 10 seconds
+      setTimeout(() => {
+        if (btn) btn.remove();
+      }, 10000);
+    }
+
+    async function installApp() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log('Install outcome:', outcome);
+      deferredPrompt = null;
+      const btn = document.getElementById('installBtn');
+      if (btn) btn.remove();
+    }
+
+    // Detect if already installed
+    window.addEventListener('appinstalled', () => {
+      console.log('✅ App installed successfully!');
+      const btn = document.getElementById('installBtn');
+      if (btn) btn.remove();
+    });
+  </script>
+
+</body>
+</html>
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('SW registered'))
+      .catch((e) => console.log('SW error', e));
+  }
+</script>
+</body>
+</html>
